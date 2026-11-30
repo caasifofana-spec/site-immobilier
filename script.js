@@ -6,7 +6,8 @@ const maisons = [
 ];
 
 const boite = document.getElementById("liste-maisons");
-const champ = document.getElementById("recherche");
+const champVille = document.getElementById("recherche");
+const champPrix = document.getElementById("prix-max");
 
 function afficher(liste) {
   boite.innerHTML = "";
@@ -15,12 +16,20 @@ function afficher(liste) {
   }
 }
 
-champ.addEventListener("input", function () {
-  const texte = champ.value.toLowerCase();
+function filtrer() {
+  const texte = champVille.value.toLowerCase();
+  const prixMax = Number(champPrix.value);
+
   const resultat = maisons.filter(function (maison) {
-    return maison.ville.toLowerCase().includes(texte);
+    const bonneVille = maison.ville.toLowerCase().includes(texte);
+    const bonPrix = prixMax === 0 || maison.prix <= prixMax;
+    return bonneVille && bonPrix;
   });
+
   afficher(resultat);
-});
+}
+
+champVille.addEventListener("input", filtrer);
+champPrix.addEventListener("input", filtrer);
 
 afficher(maisons);
