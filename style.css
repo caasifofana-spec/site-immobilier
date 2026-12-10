@@ -11,3 +11,75 @@ body {
   padding: 15px;
   margin-bottom: 15px;
 }
+body {
+  background-color: #f4f6f8;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  color: #094d78;
+}
+.maison {
+  background-color: white;
+  border-radius: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.maison p:last-of-type {
+  color: #057653;
+  font-weight: bold;
+  font-size: 20px;
+}
+.supprimer {
+  background-color: #b3261e;
+  margin: 12px 0 20px 0;
+}
+.maison {
+  transition: transform 0.2s;
+}
+
+.maison:hover {
+  transform: translateY(-10px);
+}
+input {
+  padding: 10px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  margin: 4px;
+}
+
+button {
+  padding: 10px 18px;
+  background-color: #322d00;
+  color: rgb(255, 255, 255);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #056f27;
+}
+#liste-maisons {
+  margin-top: 24px;
+}
+.maison img {
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+@media (max-width: 600px) {
+  input {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 6px 0;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .maison h2 {
+    font-size: 22px;
+  }
+}
